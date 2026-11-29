@@ -1,0 +1,73 @@
+{
+ "titulo": "Behe · Tamizaje de retinopatía",
+ "umbral": 0.5,
+ "modelos": [
+  {
+   "nombre": "MobileNetV2 · float32",
+   "archivo": "mobilenetv2_float32.onnx",
+   "verificar": true
+  },
+  {
+   "nombre": "MobileNetV2 · INT8",
+   "archivo": "mobilenetv2_int8.onnx",
+   "verificar": false
+  }
+ ],
+ "entrada": {
+  "lado": 224,
+  "formato": "NHWC",
+  "escala": "0-255"
+ },
+ "etiqueta_positiva": "Retinopatía moderada o peor: referir",
+ "etiqueta_negativa": "Sin retinopatía o leve",
+ "ejemplos": [
+  {
+   "archivo": "ejemplos/prueba_2.png",
+   "real": 1,
+   "p_python": {
+    "MobileNetV2 · float32": 0.8978185057640076,
+    "MobileNetV2 · INT8": 0.9367164373397827
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_9.png",
+   "real": 1,
+   "p_python": {
+    "MobileNetV2 · float32": 0.9304599761962891,
+    "MobileNetV2 · INT8": 0.6780415773391724
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_11.png",
+   "real": 1,
+   "p_python": {
+    "MobileNetV2 · float32": 0.9961870312690735,
+    "MobileNetV2 · INT8": 0.8269755840301514
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_0.png",
+   "real": 0,
+   "p_python": {
+    "MobileNetV2 · float32": 0.0128326416015625,
+    "MobileNetV2 · INT8": 0.007838631048798561
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_1.png",
+   "real": 0,
+   "p_python": {
+    "MobileNetV2 · float32": 0.0328199565410614,
+    "MobileNetV2 · INT8": 0.04703178629279137
+   }
+  },
+  {
+   "archivo": "ejemplos/prueba_3.png",
+   "real": 0,
+   "p_python": {
+    "MobileNetV2 · float32": 0.03548046946525574,
+    "MobileNetV2 · INT8": 0.0039193155243992805
+   }
+  }
+ ]
+}
